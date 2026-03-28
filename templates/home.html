@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema DM Ponto</title>
+    <link rel="stylesheet" href="{% static 'css/ponto.css' %}">
+</head>
+<body class="home-body">
+
+    <div class="home-container">
+        <img src="{% static 'imagens/logo-dm.jpg' %}" alt="Logo da Loja" class="logo-loja">
+        
+        <h1>Painel de Acesso</h1>
+        <p>Bem-vindo ao sistema de controle de ponto</p>
+
+        <div class="menu-botoes">
+            <a href="{% url 'bater_ponto' %}" class="btn-home btn-ponto">
+                <span class="icon">⏱️</span>
+                Registrar Ponto
+            </a>
+
+            <a href="{% url 'dashboard' %}" class="btn-home btn-dashboard">
+                <span class="icon">📊</span>
+                Relatórios
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

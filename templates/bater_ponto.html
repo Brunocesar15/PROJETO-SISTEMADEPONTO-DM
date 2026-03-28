@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Ponto</title>
+    <link rel="stylesheet" href="{% static 'css/ponto.css' %}">
+</head>
+<body>
+<div class="container-ponto">
+    <img src="{% static 'imagens/logo-dm.jpg' %}" alt="Logo da Loja" class="logo-loja">
+    <h1>Bater Ponto</h1>
+
+    {% if funcionario_confirmado %}
+        <div class="card-confirmacao" id="sucessoCard">
+            {% if funcionario_confirmado.foto %}
+                <img src="{{ funcionario_confirmado.foto.url }}" class="foto-funcionario">
+            {% endif %}
+            <h3 style="margin: 10px 0 5px 0;">{{ funcionario_confirmado.nome }}</h3>
+            <p style="color: #28a745; font-weight: bold; margin: 0;">
+                Ponto registrado às {{ hora_registro }}
+            </p>
+        </div>
+    {% endif %}
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags != 'success' %} <div style="padding: 10px; margin-bottom: 15px; border-radius: 5px; color: white; background-color: red;">
+                    {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+{% endif %}
+
+    <form method="POST" id="pontoForm">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Funcionário:</label>
+            <select name="funcionario" id="selectFuncionario" required>
+                <option value="">Selecione seu nome</option>
+                {% for f in funcionarios %}
+                    <option value="{{f.id}}">{{f.nome}}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Confirme seu CPF:</label>
+            <input type="text" 
+                   name="cpf_confirmacao" 
+                   id="cpfInput"
+                   placeholder="Apenas números" 
+                   maxlength="11" 
+                   required 
+                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+        <button type="submit">REGISTRAR AGORA</button>
+    </form>
+</div>
+
+<script>
+    // Foco automático no CPF após selecionar nome
+    document.getElementById('selectFuncionario').addEventListener('change', function() {
+        if (this.value !== "") {
+            document.getElementById('cpfInput').focus();
+        }
+    });
+
+    // Faz o card de sucesso sumir após 7 segundos
+    setTimeout(function() {
+        var card = document.getElementById('sucessoCard');
+        if (card) {
+            card.style.display = 'none';
+        }
+    }, 7000);
+</script>
+
+<a href="{% url 'home' %}" class="btn-voltar">
+    <span>⬅</span> Voltar ao Início
+</a>
+
+</body>
+</html>
